@@ -1,0 +1,6 @@
+Put these two files here after the PKLot Colab run:
+
+1. Module2_PKLot_Fixed_ran.ipynb  (the finished notebook, with its outputs)
+2. pklot_outputs.zip              (the models and result tables)
+
+There are no final PKLot results until both files are here and the run has been checked.
