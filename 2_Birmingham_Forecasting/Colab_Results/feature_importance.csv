@@ -1,0 +1,18 @@
+,increase in MAE (slots),type
+"Yesterday, same time",5.988772886386179,group
+"Last week, same time",12.010464621556261,group
+Car park and capacity,19.190638182158043,group
+Time and weekday,44.49606136650045,group
+Current and recent occupancy,322.94391454707755,group
+capacity,1.153693508986887,single feature
+dow,4.044346351022784,single feature
+yesterday_target,5.854604399595612,single feature
+lag_3,7.3579950020977725,single feature
+weekend,8.8153340640742,single feature
+last_week_target,12.913425359976786,single feature
+trend,43.53756725885376,single feature
+tod,45.07776772598918,single feature
+lag_2,46.230637101004305,single feature
+roll_mean_3,71.67774226675256,single feature
+lag_1,134.36473389823655,single feature
+rate_t,143.68478139355662,single feature

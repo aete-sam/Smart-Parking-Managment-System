@@ -1,0 +1,55 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1"
+  },
+  "quick_run": false,
+  "xgboost_included": true,
+  "split_date": "2016-12-04",
+  "chosen_models": {
+    "30": "SVR",
+    "60": "SVR"
+  },
+  "best_settings": {
+    "30 min, SVR": {
+      "svr__gamma": 0.003,
+      "svr__epsilon": 0.01,
+      "svr__C": 1
+    },
+    "30 min, Random Forest": {
+      "min_samples_leaf": 1,
+      "max_features": 1.0,
+      "max_depth": null
+    },
+    "30 min, XGBoost": {
+      "subsample": 0.7,
+      "n_estimators": 900,
+      "min_child_weight": 1,
+      "max_depth": 6,
+      "learning_rate": 0.02,
+      "colsample_bytree": 1.0
+    },
+    "60 min, SVR": {
+      "svr__gamma": 0.01,
+      "svr__epsilon": 0.01,
+      "svr__C": 1
+    },
+    "60 min, Random Forest": {
+      "min_samples_leaf": 2,
+      "max_features": 0.5,
+      "max_depth": 18
+    },
+    "60 min, XGBoost": {
+      "subsample": 0.7,
+      "n_estimators": 1200,
+      "min_child_weight": 5,
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "colsample_bytree": 0.8
+    }
+  }
+}
