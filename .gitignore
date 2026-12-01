@@ -1,0 +1,31 @@
+# Private notes
+/PRIVATE_NOTES.md
+
+# Course templates
+/1_Project_Documents/ML Project template.pdf
+/1_Project_Documents/ML-PROPOSAL-FORMAT-*.docx
+
+# Teammate's work: add only with their permission
+/4_Slot_Detection_AbdurRehman/
+
+# Dataset files: see README.md for how to get them
+/2_Birmingham_Forecasting/dataset.csv
+pklot_xml.zip
+pklot_slot_status.csv
+pklot_sessions.csv
+pklot_xml/
+
+# PDF copy of the dashboard design (the PNG and HTML are included)
+/5_Dashboard_Mockup/*.pdf
+
+# Folders made by running the notebooks
+*_outputs/
+.ipynb_checkpoints/
+__pycache__/
+
+# Passwords and access keys
+.env
+.env.*
+kaggle.json
+credentials*.json
+token*.json
