@@ -1,0 +1,7 @@
+Put these two files here after the slot recommendation Colab run:
+
+1. Module4_Slot_Recommendation_ran.ipynb  (the finished notebook, with its outputs)
+2. slot_recommendation_outputs.zip        (the new models, tables and charts)
+
+Run the time-to-vacancy notebook (folder 6) first and have that run checked.
+There are no final recommendation results until both files are here and the run has been checked.
