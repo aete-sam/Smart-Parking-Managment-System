@@ -1,0 +1,6 @@
+Put these two files here after the time-to-vacancy Colab run:
+
+1. Module3_Time_To_Vacancy_ran.ipynb  (the finished notebook, with its outputs)
+2. time_to_vacancy_outputs.zip        (the models, tables and charts)
+
+There are no final time-to-vacancy results until both files are here and the run has been checked.
