@@ -11,6 +11,7 @@ A machine learning project for BS(CS) 6th semester at Bahria University, Karachi
 | `5_Dashboard_Mockup` | Dashboard design using sample data | Design only, not a working app |
 | `6_Time_To_Vacancy` | Predicts whether an occupied slot will be free within 15, 30 or 60 minutes, and how many minutes are left (up to 120) | Final results |
 | `7_Slot_Recommendation` | Recommends a slot and compares it with simple methods in a simulation | Final results |
+| `8_Dashboard` | Streamlit and SQLite dashboard that replays the PKLot test days | Ready; needs its database from Colab |
 
 The slot detection part was made by Abdur Rehman and isn't in this repository yet. The Birmingham notebook also uses some of Abdur Rehman's ideas and explains which ones.
 
@@ -91,6 +92,9 @@ The main result is the **hit rate in busy requests**: how often the chosen slot 
 - **The new model predicts whether free slots stay free better than the baselines**: its Brier scores were 18% to 29% lower than the best baseline's. Some of its settings were at the edge of their ranges, so it may be slightly under-tuned.
 
 The full results and the simulation's assumptions are in `7_Slot_Recommendation/Colab_Results`.
+
+## Dashboard
+`8_Dashboard/Module5_Dashboard_Data.ipynb` uses the saved models to make predictions for the PKLot test days. It checks 13 results against the notebooks, then saves everything in a SQLite database. `8_Dashboard/app.py` replays those days in Streamlit: a slot map, forecasts, the three best slots for a driver on the way, and parking sessions with example fees. `8_Dashboard/README.md` explains how to run it. The database is made from PKLot data, so it isn't included in this repository.
 
 ## How to run the notebooks
 The notebooks are designed for Google Colab and don't need a GPU. Put each notebook's data files in its working folder, then choose **Runtime → Run all**.
