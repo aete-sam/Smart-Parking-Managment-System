@@ -89,7 +89,9 @@ n_seen = len(now_state)
 st.title("Smart Parking")
 st.caption(f"{lot} · {now:%A %d %B %Y, %H:%M} · replay of a recorded test day")
 
-tab_live, tab_sessions, tab_about = st.tabs(["Live monitor", "Sessions and fees", "About the models"])
+tab_live, tab_sessions, tab_camera, tab_about = st.tabs(
+    ["Live monitor", "Sessions and fees", "CNN Parking Camera", "About the models"]
+)
 
 # ------------------------------------------------------------------ live monitor
 with tab_live:
@@ -218,6 +220,91 @@ with tab_sessions:
     st.caption(f"Each started hour is charged at the example rate of PKR {fee_rate}.{note} "
                "Sessions come from images about 5 minutes apart, so times are approximate.")
 
+# ------------------------------------------------------------------ CNN parking camera
+with tab_camera:
+    st.subheader("CNN-Based Parking Occupancy Detection")
+    st.info(
+        "Recorded demonstration from a different parking camera and dataset. "
+        "These predictions are not live and do not feed the recommendation model."
+    )
+
+    # Paths are relative to app.py so the repository can run from any working directory.
+    cnn_dir = Path(__file__).resolve().parent.parent / "9_CNN_Occupancy_Detection"
+    video_path = cnn_dir / "parking_adapted_full_h264.mp4"
+    counts_path = cnn_dir / "parking_adapted_counts.csv"
+    events_path = cnn_dir / "parking_adapted_events.csv"
+    slots_path = cnn_dir / "parking_slots.json"
+
+    if video_path.is_file():
+        st.video(str(video_path))
+    else:
+        st.warning(f"Recorded CNN video not found: {video_path}")
+
+    if counts_path.is_file():
+        video_counts = pd.read_csv(counts_path)
+        required_columns = {"Time_Seconds", "Occupied", "Available"}
+        if required_columns.issubset(video_counts.columns) and not video_counts.empty:
+            video_counts = video_counts.sort_values("Time_Seconds").reset_index(drop=True)
+            last_row = video_counts.iloc[-1]
+            total_slots = int(last_row["Occupied"] + last_row["Available"])
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Monitored slots", total_slots)
+            m2.metric("Occupied (end of recording)", int(last_row["Occupied"]))
+            m3.metric("Vacant (end of recording)", int(last_row["Available"]))
+            st.caption(
+                "These metrics represent the end of the recording, not the live video player's position."
+            )
+
+            st.subheader("Occupancy at a selected recording time")
+            selected_t = st.slider(
+                "Recording timestamp (seconds)",
+                min_value=float(video_counts["Time_Seconds"].min()),
+                max_value=float(video_counts["Time_Seconds"].max()),
+                value=float(video_counts["Time_Seconds"].max()),
+                step=0.5,
+                key="cnn_recording_timestamp",
+                help="Select a timestamp manually. This slider is not synchronized with video playback.",
+            )
+            selected_idx = (video_counts["Time_Seconds"] - selected_t).abs().idxmin()
+            selected_row = video_counts.loc[selected_idx]
+            st.write(
+                f"At {selected_row['Time_Seconds']:.1f} s: "
+                f"{int(selected_row['Occupied'])} occupied, "
+                f"{int(selected_row['Available'])} vacant."
+            )
+            st.subheader("Predicted occupancy over time")
+            st.line_chart(
+                video_counts.set_index("Time_Seconds")[["Occupied", "Available"]]
+            )
+        else:
+            st.warning("CNN counts CSV is empty or missing required columns.")
+    else:
+        st.warning(f"CNN occupancy counts not found: {counts_path}")
+
+    if events_path.is_file():
+        video_events = pd.read_csv(events_path)
+        st.subheader("Model-detected occupancy transitions")
+        st.caption(
+            "These are sustained changes in the model's predictions; "
+            "they have not all been visually verified as actual car movements."
+        )
+        st.dataframe(video_events, hide_index=True, use_container_width=True)
+    else:
+        st.caption("Event log not available in the CNN folder.")
+
+    with st.expander("CNN module and integration limitations"):
+        st.markdown(
+            """
+- The custom CNN was trained from scratch on PKLot; a separate copy was fine-tuned for this recorded camera.
+- The model classifies 69 predefined parking-space crops; slot coordinates are manually configured.
+- Camera movement, lighting and viewpoint changes can affect predictions.
+- The recommendation dashboard and this CNN video currently use **different datasets and parking facilities**.
+- Future real-time integration requires a shared facility/slot ID scheme and timestamped live occupancy data.
+            """
+        )
+        if slots_path.is_file():
+            st.caption("Parking-slot configuration available: parking_slots.json")
+
 # ------------------------------------------------------------------ about
 with tab_about:
     st.subheader("What the dashboard shows")
@@ -236,6 +323,12 @@ with tab_about:
 - Images are about 5 minutes apart, so short changes can be missed.
 - PKLot has only a few test days per car park, so the results are uncertain.
 - The models don't know about holidays or events.
+""")
+    st.markdown("""
+**CNN demonstration (separate dataset)**
+- The CNN Parking Camera tab shows a recorded 69-space surveillance video analyzed by the custom CNN.
+- Camera-adapted predictions and occupancy counts are not the same observations used by the recommendation system.
+- A future deployed version could connect live CNN occupancy to recommendations through a shared slot database.
 """)
     st.subheader("Checks")
     st.caption("When the data was prepared, the predictions were checked against the test results in the project notebooks.")
