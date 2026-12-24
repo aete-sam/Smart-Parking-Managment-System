@@ -30,5 +30,6 @@ kaggle.json
 credentials*.json
 token*.json
 
-# Dashboard database (made from PKLot data)
+# Databases, except the dashboard's, which the deployed app needs
 *.db
+!/8_Dashboard/dashboard_data.db

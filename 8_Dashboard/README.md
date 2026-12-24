@@ -9,7 +9,9 @@ A Streamlit app that **replays the PKLot test days** with the project's saved pr
 
 The app stores its data, and any recommendations you save, in a SQLite database (`dashboard_data.db`).
 
-## 1. Make the database (Colab, about 5 to 10 minutes)
+## 1. Make the database (optional: Colab, about 5 to 10 minutes)
+`dashboard_data.db` is already in this folder. Follow these steps only to make it again.
+
 1. Open `Module5_Dashboard_Data.ipynb` in Colab.
 2. Upload these five files without unzipping them, then wait for the uploads to finish:
    - `pklot_slot_status.csv` and `pklot_xml.zip` from `3_PKLot_Forecasting`
@@ -39,4 +41,4 @@ It opens in your browser. To stop it, press **Ctrl+C** in PowerShell.
 - The models aren't loaded by the app. All the predictions come from `Module5_Dashboard_Data.ipynb`.
 - **"Show what actually happened"** reveals later readings, so you can compare the predictions with what really happened.
 - The fee rate is only an example.
-- `dashboard_data.db` contains PKLot data, so `.gitignore` keeps it out of GitHub.
+- `dashboard_data.db` is included so the deployed app can use it. It contains slot positions and occupied/vacant labels taken from the [PKLot dataset](https://web.inf.ufpr.br/vri/databases/parking-lot-database/) (de Almeida et al., 2015, *PKLot: a robust dataset for parking lot classification*, Expert Systems with Applications, 42(11)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We converted the labels to tables and added parking sessions and our models' predictions.
