@@ -1,0 +1,17 @@
+# Look of the dashboard, from the Stitch design. style.css does the rest.
+[theme]
+base = "dark"
+primaryColor = "#C8F000"
+backgroundColor = "#121411"
+secondaryBackgroundColor = "#1A1C19"
+textColor = "#E3E3DD"
+borderColor = "#383B35"
+showWidgetBorder = true
+baseRadius = "8px"
+baseFontSize = 14
+font = "Lato:https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+codeFont = "'Source Code Pro':https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap"
+
+[client]
+toolbarMode = "minimal"
