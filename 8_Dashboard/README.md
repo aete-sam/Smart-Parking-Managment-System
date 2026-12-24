@@ -2,9 +2,10 @@
 
 A Streamlit app that **replays the PKLot test days** with the project's saved predictions:
 
-- **Live monitor:** a slot map, occupancy forecasts 15, 30 and 60 minutes ahead, and the three best slots for a driver who is on the way
-- **Sessions and fees:** completed parking sessions with an example fee
-- **About the models:** results, limitations, and checks against the notebooks
+- **Live Monitor:** a slot map you can click, occupancy forecasts 15, 30 and 60 minutes ahead, and the three best slots for a driver who is on the way
+- **Sessions and Fees:** completed parking sessions with an example fee
+- **CNN Parking Camera:** a recorded slot detection demo from a different car park (files in `9_CNN_Occupancy_Detection`)
+- **About the Models:** results, limitations, and checks against the notebooks
 
 The app stores its data, and any recommendations you save, in a SQLite database (`dashboard_data.db`).
 
@@ -27,6 +28,11 @@ python -m streamlit run app.py
 ```
 
 It opens in your browser. To stop it, press **Ctrl+C** in PowerShell.
+
+## Files
+- `app.py`: the pages
+- `slot_map.py`: the clickable slot map
+- `style.css` and `.streamlit/config.toml`: the look, based on a Stitch design. The fonts come from Google Fonts, so without internet the app uses standard fonts.
 
 ## Notes
 - This is a **replay of recorded days**, not a live camera feed. Each prediction only uses readings up to the selected time.

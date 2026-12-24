@@ -1,0 +1,8 @@
+Time_Seconds,Slot_ID,Previous_Status,New_Status,Event
+1.5,P60,0,1,Arrival
+5.5,P56,1,0,Departure
+6.0,P17,1,0,Departure
+10.5,P47,0,1,Arrival
+14.5,P53,1,0,Departure
+16.0,P58,0,1,Arrival
+25.5,P60,1,0,Departure
